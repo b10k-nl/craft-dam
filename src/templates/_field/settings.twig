@@ -1,0 +1,32 @@
+{% import '_includes/forms' as forms %}
+
+{{ forms.checkboxGroupField({
+    label: 'Allowed asset types'|t('b10k-dam'),
+    instructions: 'Which kinds of {provider} files editors may pick.'|t('b10k-dam', { provider: providerName }),
+    id: 'allowedTypes',
+    name: 'allowedTypes',
+    options: typeOptions,
+    values: field.allowedTypes,
+    errors: field.getErrors('allowedTypes'),
+}) }}
+
+{{ forms.textField({
+    label: 'Max assets'|t('b10k-dam'),
+    instructions: 'Leave empty for no limit. With 1, editors pick a single file.'|t('b10k-dam'),
+    id: 'maxAssets',
+    name: 'maxAssets',
+    type: 'number',
+    min: 1,
+    size: 4,
+    value: field.maxAssets,
+    errors: field.getErrors('maxAssets'),
+}) }}
+
+{{ forms.textField({
+    label: 'Selection label'|t('b10k-dam'),
+    instructions: 'The button text. Defaults to “Choose from {provider}”.'|t('b10k-dam', { provider: providerName }),
+    id: 'selectionLabel',
+    name: 'selectionLabel',
+    value: field.selectionLabel,
+    placeholder: 'Choose from {provider}'|t('b10k-dam', { provider: providerName }),
+}) }}

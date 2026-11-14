@@ -1,0 +1,43 @@
+{#
+ # A DAM field's input.
+ #
+ # The list is drawn by dam-field.js from the hidden input's JSON, so a
+ # freshly picked asset and a saved one look the same. The server-rendered
+ # list below is the no-JS / static fallback and is replaced on init.
+ #}
+{% set assets = value.all() %}
+
+<div id="{{ id }}" class="b10k-dam-field{{ static ? ' b10k-dam-field--static' }}"
+     data-config="{{ config|json_encode }}">
+    {% if not static %}
+        <input type="hidden" name="{{ name }}" value="{{ value|json_encode }}" data-dam-value>
+    {% endif %}
+
+    <ul class="b10k-dam-list" data-dam-list>
+        {% for asset in assets %}
+            <li class="b10k-dam-item">
+                <span class="b10k-dam-thumb">
+                    {% if asset.thumbnailUrl or asset.isImage() %}
+                        <img src="{{ asset.getThumbnailUrl() }}" alt="" loading="lazy">
+                    {% else %}
+                        <span class="b10k-dam-type">{{ asset.extension ?? asset.type }}</span>
+                    {% endif %}
+                </span>
+                <span class="b10k-dam-meta">
+                    <span class="b10k-dam-name">{{ asset.name }}</span>
+                    {% if asset.width and asset.height %}
+                        <span class="b10k-dam-size light">{{ asset.width }} × {{ asset.height }}</span>
+                    {% endif %}
+                </span>
+            </li>
+        {% endfor %}
+    </ul>
+
+    {% if static and assets is empty %}
+        <p class="light">{{ config.labels.empty }}</p>
+    {% endif %}
+
+    {% if not static %}
+        <button type="button" class="btn add icon dashed" data-dam-select>{{ config.labels.select }}</button>
+    {% endif %}
+</div>
