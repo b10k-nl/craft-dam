@@ -2,7 +2,6 @@
     "name": "b10k/craft-dam",
     "description": "Shared core for b10k DAM connectors for Craft CMS: the asset model, the picker field, transforms and Twig helpers. Install a connector such as b10k/craft-bynder-assets, not this package directly.",
     "type": "library",
-    "version": "1.0.0-beta.1",
     "homepage": "https://b10k.nl",
     "keywords": [
         "craft",
