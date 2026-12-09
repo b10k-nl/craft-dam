@@ -3,7 +3,7 @@
 All notable changes to the b10k DAM core are documented here. This project
 adheres to [Semantic Versioning](https://semver.org).
 
-## 1.0.0 - Unreleased
+## 1.0.0 - 2026-12-09
 
 ### Added
 
